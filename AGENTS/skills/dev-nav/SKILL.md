@@ -28,7 +28,7 @@ them from any phase.
 | 3 | Specify | the change's observable behavior is not written down | QA scenarios with stable S-identifiers, each traceable to its source |
 | 4 | Implement | the behavior is specified, or the change is not test-coverable | code that passes the test you wrote first, with names one search resolves |
 | 5 | Debug | any phase produced an unexplained failure | the root cause stated, and the fix that addresses it |
-| 6 | Trim | the suite carries tests that cannot catch a real bug the E2E suite misses | those tests deleted or converted, with the E2E gap closed |
+| 6 | Trim | the suite carries tests that cannot catch a real bug the E2E suite misses, or the code carries comments the code itself could state | those tests deleted or converted with the E2E gap closed, and every surviving comment defending a constraint the code cannot state |
 
 ## Where to enter
 
@@ -75,7 +75,7 @@ get read. `Prevents` is what the card must be able to prove, not decoration.
 | 3 | Specify | `context-to-qa-scenarios` | "What do we need to test" answered from memory, with no traceable identifier | [03](references/cards/03-specify.md) |
 | 4 | Implement | **Always** `write-discoverable-code`; **only when the target is a React/Vue component** `structuring-ui-components`; **only when the endpoint does not exist yet** `api-mock` | An export one search cannot find; render markup tangled with state; local work blocked on an API that does not exist | [04](references/cards/04-implement.md) |
 | 5 | Debug | `ripwire-find-bug` | A symptom fix shipped as a root-cause fix | [05](references/cards/05-debug.md) |
-| 6 | Trim | `prune-low-signal-tests` | A suite that costs maintenance and catches nothing the E2E suite misses | [06](references/cards/06-trim.md) |
+| 6 | Trim | `prune-low-signal-tests`; **only when the diff or the named files carry comments that restate code, or suppressions with no live reason** `no-comments` | A suite that costs maintenance and catches nothing the E2E suite misses; a comment that narrates code a reader can already follow | [06](references/cards/06-trim.md) |
 
 Every skill must be followed, not considered. If a card's trigger does not match, name the phase
 you are actually in and read that card instead.

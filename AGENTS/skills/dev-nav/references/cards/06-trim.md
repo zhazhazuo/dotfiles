@@ -2,7 +2,12 @@
 
 Repair phase: enter from any phase, typically after phase 4; leave by returning to the phase that
 produced the suite.
-Skill: `~/.agents/skills/prune-low-signal-tests/SKILL.md`
+Skills, by condition: `prune-low-signal-tests` for the low-signal suite; `no-comments` only when the
+diff or the named files carry comments that restate code, or suppressions with no live reason. Read
+every skill whose condition matches, and only those.
+
+- `~/.agents/skills/prune-low-signal-tests/SKILL.md`
+- `~/.agents/skills/no-comments/SKILL.md`
 
 ## Enter
 
@@ -37,6 +42,18 @@ current session unless the operator asks for delegation.
 - Fixing one failing test is phase 5.
 - Never delete or weaken an E2E test. A guarded behavior with no user-visible seam is load-bearing;
   keep it and record why.
+
+## The comment pass
+
+`no-comments` runs here, and on its own schedule when only comments changed.
+
+- **Enter:** the diff carries narration comments, stale banners, commented-out code, or a
+  suppression with no live reason.
+- **Exit artifact:** every deleted comment, every kept one with the exception that covers it, the
+  `MUST KILL` symbols with the reshape each needs, and the encoding offered for a constraint that
+  survived. A comment keeps its exact words.
+- One `comment-sicko` child does the hunt and reports; the parent applies every change and owns the
+  verdicts.
 
 ## Handoff
 
