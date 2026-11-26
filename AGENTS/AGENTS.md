@@ -192,13 +192,19 @@ github.com/oaustegard/claude-skills, tag `declauding-v0.13.0`.
 
 ## Skill routing
 
-- Concrete skills are silent; navigators route to them. Navigators:
-  - `dev-nav`: the dev lifecycle card book — orient, align, specify, implement, debug, trim
-  - `dev-flow-nav`: parallel agents, subagent spawning and delegation
-  - `design-nav`: UI design, prototypes, shadcn, diagrams, PRD scenarios
-  - `ops-nav`: tools, Confluence, coordination, plan grilling and interviews, document and plain-English writing
-  - `knowledge-nav`: repository evidence before reading, and the repoWiki knowledge base
-  - `agent-nav`: the agent's own setup — skills, navigator routing, subagent types, extensions, session state
-- If the task matches a navigator, read `~/.agents/skills/<navigator>/SKILL.md`, then the routed skill file, expanding `~` to the home directory.
-- Precedence: navigators are the entry point. A concrete skill listed in `<available_skills>` is loaded directly only when its description explicitly matches the task; otherwise route through its navigator.
+Concrete skills are silent; a navigator routes to them. A navigator is a catalogue for one topic.
+It lists the moments that topic contains, and the skill that answers each one. Read the row that
+matches, then that file. A row that names another navigator sends the work there.
+
+| Topic | Navigator | Read it when |
+|---|---|---|
+| Code | `dev-nav` | a task writes, changes, debugs, or checks code |
+| Delegation | `dev-flow-nav` | a task spawns a child agent, or judges what one returned |
+| Design | `design-nav` | the work is visual, or a prototype or diagram must explain it |
+| Operations | `ops-nav` | the work happens in a tool, a pane, a session, or a document |
+| Repository knowledge | `knowledge-nav` | the answer comes from the checkout, or repoWiki holds it |
+| Agent setup | `agent-nav` | a file that configures this agent changes |
+
+- Read `~/.agents/skills/<navigator>/SKILL.md`, then the routed file. Expand `~` to the home directory.
+- A concrete skill in `<available_skills>` is loaded directly only when its description matches the task. Otherwise route through its navigator.
 - When installing a new skill, tool, or extension: read and follow `~/.agents/skills/integrate-capability/SKILL.md`.

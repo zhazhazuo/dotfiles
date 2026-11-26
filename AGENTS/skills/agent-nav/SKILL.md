@@ -3,16 +3,20 @@ name: agent-nav
 description: Use when the task changes the agent setup itself rather than a project — adding, routing, silencing, splitting or retiring a skill or navigator, writing a skill file, improving a skill on evidence, changing a subagent type or extension, syncing AGENTS.md, or recording the session work unit under ./.ai-artifacts/progress/.
 ---
 
-# Agent setup skills router
+# Agent setup skills
 
-Expand `~` to the home directory. Pick one row. Read that file with the read tool, then follow it.
+Expand `~` to the home directory. Read the row that matches, then that file.
 
-| Task | Skill | File |
+| The task | Skill | File |
 |---|---|---|
-| Install, classify, route, silence, split or retire a capability; sync `AGENTS.md` | integrate-capability | `~/.agents/skills/integrate-capability/SKILL.md` |
-| Improve a skill on evidence: one frozen iteration round, one edit, a verdict | iterate-skill | `~/.agents/skills/iterate-skill/SKILL.md` |
-| Write or revise a skill file: frontmatter, triggers, disclosure, verification | author-high-quality-skills | `~/.agents/skills/author-high-quality-skills/SKILL.md` |
-| Record, update or archive the session work unit under `./.ai-artifacts/progress/` | progress-tracking | `~/.agents/skills/progress-tracking/SKILL.md` |
+| A capability of any kind arrived, or a navigator needs a row: classify it, set its visibility, route it, sync `AGENTS.md` | integrate-capability | `~/.agents/skills/integrate-capability/SKILL.md` |
+| Improve an existing skill and prove the change: one frozen round, one edit, a before-and-after number | iterate-skill | `~/.agents/skills/iterate-skill/SKILL.md` |
+| Write a skill file from nothing: frontmatter, triggers, disclosure, verification | author-high-quality-skills | `~/.agents/skills/author-high-quality-skills/SKILL.md` |
+| Record, update, or archive the session work unit under `./.ai-artifacts/progress/` | progress-tracking | `~/.agents/skills/progress-tracking/SKILL.md` |
+
+The boundary inside this table: `integrate-capability` decides where a capability belongs, and
+`author-high-quality-skills` writes the file it lands in. A skill that exists and works badly is
+`iterate-skill`.
 
 ## Where the setup lives
 
@@ -24,12 +28,9 @@ Expand `~` to the home directory. Pick one row. Read that file with the read too
   `skill-guard.ts` enforces which package skills stay visible.
 - Settings: `~/dotfiles/pi/settings.json` is copied to `~/.pi/agent/`, then a host overlay merges
   over it. Edit the repository copy and run `init.sh`.
+- A skill change is measured, not judged: `iterate-skill` and `~/.agents/skills/_harness/`.
 
 ## Notes
 
-- A navigator is a table with one row per capability. Do not repeat guidance across navigators.
-- Split a navigator when its table passes 15 rows. Retire it when the table empties.
-- Change a skill by measuring it: `iterate-skill` and `~/.agents/skills/_harness/`. A skill edit
-  with no before-and-after number is a rewrite.
-- Spawning and delegating work is `dev-flow-nav`. Tools, documents, panes and releases are
-  `ops-nav`. This table is only the agent's own files.
+- Spawning a child agent is `dev-flow-nav`. Panes, documents, and releases are `ops-nav`. This file
+  is the agent's own files only.
