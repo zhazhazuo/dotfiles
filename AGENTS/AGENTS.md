@@ -178,6 +178,7 @@ github.com/oaustegard/claude-skills, tag `declauding-v0.13.0`.
 
 - Before implementing anything, find the measure first: identify the evidence that will show whether the ready-to-go change is good or not.
 - When implementing, use the skill `write-discoverable-code`: read `~/.agents/skills/write-discoverable-code/SKILL.md` before writing or renaming any function, type, constant, file, error message, or doc comment.
+- Apply `no-comments` when you write or edit a comment. A comment states a foreign constraint, a public contract, or a tool directive. Delete every other comment and reshape the code. Read `~/.agents/skills/no-comments/SKILL.md`.
 - E2E tests are the default verification mechanism: use them to verify complex features work. End E2E testing with a verifiable, repeatable artifact.
 - Isolated (unit-style) tests are an exception, not the norm. When you must test a system in isolation, do it in TDD order: FIRST write all the ways it could fail, THEN write the code. NEVER write unit tests after you write code.
 
