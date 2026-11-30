@@ -120,6 +120,17 @@ github.com/oaustegard/claude-skills, tag `declauding-v0.13.0`.
 - Do not add unsolicited warnings, disclaimers, approval flows, or safety checklists for hypothetical
   risk.
 
+### Waiting for a program
+
+- Do not wait inside a bash call. Start the program as a background job with the `job` tool, then end your turn.
+- Put the readiness condition in the job command, not a duration: `job action=start command="until test -f report.json; do sleep 5; done"`.
+- The wake message carries the exit code and the log tail. Read a running job with `job action=output`
+  instead of waiting for it.
+- A started job gets one todo row, owned by `background-job`. The row shows the job in progress and
+  closes with its exit code, so the panel lists the background work still running.
+- A bash command that sleeps 15 seconds or more is blocked. `PI_WAIT_GUARD=off` lifts the block for
+  the rest of the session.
+
 ### Subagents
 
 - SDD means subagent-driven development, not spec-driven development.
