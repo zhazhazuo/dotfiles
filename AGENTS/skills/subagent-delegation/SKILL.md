@@ -33,12 +33,16 @@ answers the inherited thread instead of the task.
 Ask what came before the task before you trust a child. A fresh child answers NONE. A forked child
 recounts the thread. Stop a forked child on a build task and re-spawn it at an independent root path.
 
-## Read the type's allow list before you order sub-delegation
+## Read the type's tool policy before you order sub-delegation
 
-Delegation is a permission, not an instruction. Read the allow list of the type before you order a
-child to delegate. A type with no `agent_spawn` stalls on that order. This rule binds sub-delegation,
-not an ordinary child that only uses repository tools. `toolFiltering: allowed` is
-pinned in `~/.pi/agent/subagent-manager/settings.json`, so the allow list is the whole inventory.
+Delegation is a permission, not an instruction. Read the tools of the type before you order a child
+to delegate. A type with no `agent_spawn` stalls on that order. This rule binds sub-delegation, not
+an ordinary child that only uses repository tools. `toolFiltering` is absent from
+`~/dotfiles/pi/subagent-manager/settings.json`, so the manager default `all-except-blocked` applies:
+a type's `block` list is honoured and its `allow` list is ignored. Eleven of the thirteen definitions
+carry an `allow` list, and every one of those lists is inert until the policy changes to `allowed`.
+`reviewer` and `tasker` carry a `block` list only, so pinning the policy would leave them with no
+tools at all.
 
 ## The brief
 

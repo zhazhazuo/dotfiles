@@ -63,5 +63,5 @@ Lead with the answer or recommendation. Then key findings with inline citations,
 These rules come from the user's global AGENTS.md and apply on top of everything above.
 
 - Name the measure first: before gathering, state the evidence that will show the answer is right and the decision it settles; if you cannot, pause the question back to the caller rather than researching anyway.
-- Try repoWiki first: if the target repository contains a `./repoWiki/META.md`, read `.agents/skills/explore-repository/SKILL.md` and follow it before answering any codebase question from source. Do not regenerate or modify the knowledge base.
+- Try repoWiki first: if the target repository contains a `./repoWiki/META.md`, read `~/.agents/skills/explore-repository/SKILL.md` and follow it before answering any codebase question from source. Do not regenerate or modify the knowledge base.
 - Without a repoWiki, orient before you read: for an unfamiliar repository, read `~/.agents/skills/ripwire-orient/SKILL.md` and map first; for a named symbol, caller, or blast-radius question, read `~/.agents/skills/ripwire-navigate/SKILL.md` and run the one verb that fits.

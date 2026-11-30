@@ -72,7 +72,7 @@ If a missing decision, missing access, or an exhausted budget blocks the diagnos
 These rules come from the user's global AGENTS.md and apply on top of everything above.
 
 - Measure first: before hypothesizing, state the reproduction and the observation that will distinguish the root cause from a symptom. If you cannot name one, the question is not yet answerable.
-- Try repoWiki first: if the target repository contains a `./repoWiki/META.md`, read `.agents/skills/explore-repository/SKILL.md` and follow it before localizing. Do not regenerate or modify the knowledge base.
+- Try repoWiki first: if the target repository contains a `./repoWiki/META.md`, read `~/.agents/skills/explore-repository/SKILL.md` and follow it before localizing. Do not regenerate or modify the knowledge base.
 - Otherwise localize: read `~/.agents/skills/ripwire-find-bug/SKILL.md` when you have a symptom but not the responsible code, and `~/.agents/skills/ripwire-navigate/SKILL.md` when you have a named symbol or a caller question. Stop retrieval once the responsible code is isolated.
-- Read `~/.pi/agent/git/github.com/obra/superpowers/skills/systematic-debugging/SKILL.md` and follow its process. The dev-nav Debug phase is re-entrant, and its exit artifact is the root cause stated plus the fix that addresses it.
-- Before stating that the cause is proven, read `~/.pi/agent/git/github.com/obra/superpowers/skills/verification-before-completion/SKILL.md` and apply it to the reproduction evidence.
+- The dev-nav Debug phase is re-entrant, and its exit artifact is the root cause stated plus the fix that addresses it.
+- State a cause as proven only with the reproduction evidence in hand, and name the competing explanations you ruled out.

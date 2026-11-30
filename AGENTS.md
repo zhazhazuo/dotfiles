@@ -27,9 +27,15 @@ Ask whether an application reads the file as a value, or runs it.
 | `tmux/scripts/` | `packages/tmux-scripts` | `~/.local/bin/tmux-*.sh` |
 | `rex/scripts/`, `rex/bin/`, `rex/launchd/` | `packages/rex-services` | `~/.local/bin/golden-ratio`, `~/.local/bin/rex-plannotator-review.sh`, `~/.local/share/rice/rex/*.lua` |
 | `rex/themes/` | `packages/rex-themes` | imported into the Rex settings, no link |
-| `pi/extensions/` | `packages/pi-extensions` | `~/.pi/agent/extensions/*.ts` |
+| `pi/extensions/` | `packages/pi-extensions` | `~/.pi/agent/extensions/*.ts`, eleven of the sixteen files |
 | `herdr/status-pi-step.sh`, `herdr/plannotator-tui` | `packages/herdr-tools` | `~/.config/herdr/status-pi-step.sh`, `~/.local/bin/plannotator-tui` |
 | `bin/` | none, deleted | it held two symlinks whose targets moved, and nothing on PATH named it |
+
+Sixteen files sit in `~/.pi/agent/extensions/`. Five come from elsewhere: `rtk.ts` from
+`packages/rtk-extension`, `agent-monitor.ts` from `packages/agent-monitor`,
+`herdr-agent-state.ts` written by herdr on install, `tokenswitch-provider.ts` linked from
+`~/Work/Tools` and declared by no package, and `reply-lint.ts.disabled`, whose source is in no
+package.
 
 An untracked `.loop-data/` scratch directory can recreate `agent-monitor/` or `sketchybar/` here.
 Git tracks no file under those names, so `git ls-files` is the test.

@@ -43,7 +43,6 @@ fi
 # link, so a missing source leaves the account without that configuration. Test
 # them all before the first change.
 for source in \
-  ~/dotfiles/git/.gitconfig \
   ~/dotfiles/nvim \
   ~/dotfiles/fish \
   ~/dotfiles/tmux/.tmux.conf \
@@ -69,8 +68,9 @@ for source in \
 done
 
 # git
-rm -rf ~/.gitconfig
-ln -sf ~/dotfiles/git/.gitconfig ~/.gitconfig
+# This repository no longer holds a git configuration, so the link must not
+# survive a run. A stale link leaves every git command reading a missing file.
+rm -f ~/.gitconfig
 
 # Neovim
 rm -rf ~/.config/nvim
@@ -91,6 +91,11 @@ fi
 # Tmux
 rm -rf ~/.tmux.conf
 ln -sf ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
+
+# Leaf
+mkdir -p ~/.config/leaf
+rm -rf ~/.config/leaf/config.toml
+ln -sf ~/dotfiles/leaf/config.toml ~/.config/leaf/config.toml
 
 # herdr
 rm -rf ~/.config/herdr/config.toml
@@ -124,9 +129,34 @@ ln -sf ~/dotfiles/AGENTS/AGENTS.md ~/.gemini/GEMINI.md
 ln -sf ~/dotfiles/AGENTS/AGENTS.md ~/.claude/CLAUDE.md
 ln -sf ~/dotfiles/AGENTS/AGENTS.md ~/.agents/AGENTS.md
 mkdir -p ~/.agents/skills
+link_failures=0
 for item in ~/dotfiles/AGENTS/skills/*; do
-  # A skill directory that already exists in place cannot take a symlink; skip it.
-  ln -sf "$item" ~/.agents/skills/ 2>/dev/null || true
+  name=${item##*/}
+  dest=~/.agents/skills/$name
+  # A directory already in place under this name is someone else's; keep it.
+  if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+    printf 'init.sh: kept the directory already at %s\n' "$dest" >&2
+    continue
+  fi
+  if ! ln -sfn "$item" "$dest"; then
+    printf 'init.sh: failed to link %s\n' "$dest" >&2
+    link_failures=$((link_failures + 1))
+  fi
+done
+# A link into this repository whose target is gone is stale, and it stays until
+# something removes it. A link that resolves outside the repository belongs to
+# another package and is left alone.
+for dest in ~/.agents/skills/*; do
+  [ -L "$dest" ] || continue
+  target=$(readlink "$dest")
+  case $target in
+  */dotfiles/AGENTS/skills/*)
+    if [ ! -e "$target" ]; then
+      rm -f "$dest"
+      printf 'init.sh: removed the stale link %s\n' "$dest" >&2
+    fi
+    ;;
+  esac
 done
 
 # Pi
@@ -143,6 +173,17 @@ mkdir -p ~/.pi/agent/subagent-manager/agents
 rm -f ~/.pi/agent/subagent-manager/settings.json
 cp ~/dotfiles/pi/subagent-manager/settings.json ~/.pi/agent/subagent-manager/settings.json
 cp -R ~/dotfiles/pi/subagent-manager/agents/. ~/.pi/agent/subagent-manager/agents/
+# Every skill an agent definition names must resolve. Nothing checked those paths
+# before, so a deleted skill or a renamed package left a definition naming a file
+# that was gone, and the defect surfaced only when that type ran. The check reads
+# the repository copy, which is the source the line above copied.
+RICE_DIR="${RICE_DIR:-$HOME/Research/rice-configuration}"
+check_skill_refs="$RICE_DIR/packages/pi-extensions/files/scripts/check-skill-refs.py"
+if [ -x "$check_skill_refs" ]; then
+  "$check_skill_refs" ~/dotfiles/pi/subagent-manager/agents
+else
+  printf 'init.sh: skill reference check missing at %s\n' "$check_skill_refs" >&2
+fi
 # settings.json is a single file with no include mechanism, so the host
 # overlay merges over the shared file into a generated copy at ~/.pi/agent.
 # A stale symlink from an older layout must go first, or the merge writes
@@ -169,16 +210,22 @@ ln -sf ~/dotfiles/pi/themes ~/.pi/agent/themes
 # The rpiv-todo package reads its config from ~/.config/rpiv-todo/config.json.
 rm -rf ~/.config/rpiv-todo
 ln -sf ~/dotfiles/pi/rpiv-todo ~/.config/rpiv-todo
-# The extensions are implementation and live in ~/Research/rice-configuration/packages/pi-extensions,
-# which links them here. This script must not replace those links.
+# The extensions are implementation and live in rice packages, which link them here:
+# `pi-extensions` links eleven, `rtk-extension` links rtk.ts, and `agent-monitor` links
+# agent-monitor.ts. herdr rewrites herdr-agent-state.ts on install. This script must not replace
+# those links.
 
 # Taskwarrior
 rm -f ~/.taskrc
 ln -sf ~/dotfiles/task/.taskrc ~/.taskrc
 
-# Rice packages
-# Custom macOS rice work lives in its own monorepo. RICE_DIR overrides the clone location.
 RICE_DIR="${RICE_DIR:-$HOME/Research/rice-configuration}"
+# Report a failed link before the package run, because `rice apply` stops the
+# script on its own error and this summary must not be lost behind it.
+if [ "$link_failures" -ne 0 ]; then
+  printf 'init.sh: %s skill links failed\n' "$link_failures" >&2
+  exit 1
+fi
 if [ -x "$RICE_DIR/bin/rice" ]; then
 	"$RICE_DIR/bin/rice" apply
 fi

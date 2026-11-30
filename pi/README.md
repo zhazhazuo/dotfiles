@@ -1,15 +1,17 @@
 # pi configuration
 
-The tracked half of `~/.pi/agent`. Every file here is reached from the pi agent directory by an
-absolute symbolic link, so editing the copy in this folder edits the live configuration.
+The tracked half of `~/.pi/agent`. Each file here reaches the pi agent directory in one of two
+ways: an absolute symbolic link, or a copy that `init.sh` writes. pi reads `~/.pi/agent/...` only.
+A link resolves here, so editing the file in this folder edits the live configuration. A copy does
+not resolve here, so the tree holds the version a run of `init.sh` restores.
 
-Nothing in this folder is read directly by pi. pi reads `~/.pi/agent/...`, which resolves here.
-
-## What is linked
+## What is linked or copied
 
 | In `~/.pi/agent` | Points at |
 |---|---|
-| `settings.json` | `dotfiles/pi/settings.json` |
+| `settings.json` | `dotfiles/pi/settings.json`, copied |
+| `subagent-manager/settings.json` | `dotfiles/pi/subagent-manager/settings.json`, copied |
+| `subagent-manager/agents/` | `dotfiles/pi/subagent-manager/agents/`, copied |
 | `keybindings.json` | `dotfiles/pi/keybindings.json` |
 | `tool-whitelist.json` | `dotfiles/pi/tool-whitelist.json` |
 | `themes/` | `dotfiles/pi/themes/` |
@@ -22,12 +24,17 @@ Nothing in this folder is read directly by pi. pi reads `~/.pi/agent/...`, which
 | `extensions/herdr-subagents-running.ts` | `rice-configuration/packages/pi-extensions/files/extensions/herdr-subagents-running.ts` |
 | `extensions/todo-stale-reminder.ts` | `rice-configuration/packages/pi-extensions/files/extensions/todo-stale-reminder.ts` |
 | `extensions/agent-monitor.ts` | `rice-configuration/packages/agent-monitor/files/extensions/agent-monitor.ts` |
+| `extensions/rtk.ts` | `rice-configuration/packages/rtk-extension/files/extensions/rtk.ts` |
 
-Eight of the rows above are code and live in the rice monorepo. The other two extensions load from
-outside this repository. `extensions/tokenswitch-provider.ts` is a symlink to
-`~/Work/Tools/tokenswitch-provider/tokenswitch-provider.ts`. The `extensions` array in
-`settings.json` loads `~/.loongsuite-pilot/plugins/pi-coding-agent/index.mjs`, which writes GenAI
-JSONL telemetry records and is installed and updated by LoongSuite Pilot, not by this repo.
+`~/.pi/agent/extensions/` holds sixteen files. Eleven are linked by the rice package `pi-extensions`,
+and the table names the three that other packages contribute: `agent-monitor.ts` and `rtk.ts`.
+`extensions/tokenswitch-provider.ts` is a symlink to
+`~/Work/Tools/tokenswitch-provider/tokenswitch-provider.ts`, declared by no package, and
+`extensions/herdr-agent-state.ts` is written by herdr on install. `extensions/reply-lint.ts.disabled`
+stays because its source is in no package.
+
+No `extensions` array exists in `settings.json`. `~/.loongsuite-pilot/` is present on this machine
+and writes GenAI JSONL telemetry records, and nothing in this repository loads or configures it.
 
 Two more links in `~/.pi/agent` sit outside this folder and are not managed here:
 `AGENTS.md` points at `dotfiles/AGENTS/AGENTS.md`, and every `skills/*` entry points into
@@ -49,10 +56,10 @@ the version a run of `init.sh` restores.
 | Extension | What it does |
 |---|---|
 | `hide-tool-declarations.ts` | Hides 44 of the 64 declarations but keeps every hidden tool callable. Adds the `hidden_tools` prompt section and the `/tool-whitelist` command. |
-| `skill-guard.ts` | Silences third-party package skills except the four navigators named in `settings.json` under `skillGuard.keepVisible`. |
+| `skill-guard.ts` | Adds `disable-model-invocation: true` to the skills a configured package provides, and to a real directory under `~/.agents/skills`. An entry in `skillGuard.keepVisible` exempts every skill under the path it names. A symlinked skill is skipped, so all six navigators stay visible without an entry. |
 | `peer.ts` | Adds `/peer <session> <task>`, which lists the live pi-intercom roster and passes a task to another pi session. |
 | `browser-instruction-broker.ts` | Stops `pi-agent-browser-native` from injecting its ~36 KB browser playbook into every prompt. The playbook moves to the `browser` subagent definition. |
-| `ask-user-attention.ts` | Reports "blocked on human" to Herdr while pi waits for a reply to a blocking prompt. Rex needs no bridge of its own: the terminal reads pi's OSC 7501 report, which the questionnaire supplies only once patched — see Patches. |
+| `ask-user-attention.ts` | Reports "blocked on human" to Herdr while pi waits for a reply to a blocking prompt. Rex needs no bridge of its own: the terminal reads pi's OSC 7501 report, which `@juicesharp/rpiv-ask-user-question` 2.16.0 supplies itself. |
 | `herdr-pi-step.ts` | Shows what the focused pi session is doing in the Herdr tab bar. |
 | `herdr-subagents-running.ts` | Reports "subagents running" to Herdr while the root session waits on background threads. |
 | `agent-monitor.ts` | Feeds pi lifecycle events to `agent-monitor`, whose sinks are SketchyBar and tmux. The herdr extensions own the herdr tab bar, so each surface has one owner. |
@@ -123,16 +130,22 @@ tool unreachable. A missing or malformed file falls back to the default with one
 
 `patches/` holds changes to installed packages that are not ours. They live outside this repo, so
 an update replaces them and `patches/apply.sh` applies them again. The script checks each patch
-before applying, so a second run changes nothing.
+before applying, so a second run changes nothing. It reports one of three outcomes — applied,
+already applied, or does not apply — and the third one exits non-zero, because a patch whose
+context no longer matches needs a new target and no repair of its own.
 
 | Patch | Why |
 |---|---|
-| `rpiv-ask-user-question-blocked.patch` | The questionnaire mounts with `ctx.ui.custom` but passes no `blocked` option, and pi reports `blocked` over OSC 7501 only for a component that declares one. A waiting `ask_user_question` therefore left pi `working`, so a terminal that renders program status — Rex — stayed green while a question waited. The patch adds `blocked: { kind: "question", message: <first question> }` to both mounts, and the Rex adapter turns that report into the red needs-help state. `@juicesharp/rpiv-ask-user-question` 2.15.0 does not carry the change; the fix belongs upstream. |
+| `pi-subagent-manager-hide-cost.patch` | The manager hardcodes a 💵, 🪙 or 👛 glyph into every cost value it publishes (`dist/ui/cost-footer.js:75`), and `costIcon` takes only those three icons, so no setting leaves the footer clean. The patch makes `refresh()` publish nothing, which removes the footer item, the status key and the widget value together. `costDisplay` stays in the managed settings and becomes inert. |
 
-| `pi-subagent-manager-hide-cost.patch` | The manager hardcodes a 💵, 🪙 or 👛 glyph into every cost value it publishes (`src/ui/cost-footer.ts:72`), and `costIcon` takes only those three icons, so no setting leaves the footer clean. The patch makes `refresh()` publish nothing, which removes the footer item, the status key and the widget value together. `costDisplay` stays in the managed settings and becomes inert. |
+The questionnaire carried a second patch until `@juicesharp/rpiv-ask-user-question` 2.16.0, which
+declares the blocked report itself at `ask-user-question.ts:333-340`. That patch is gone, and so is
+the reason to reapply one.
 
-`agent-monitor/tests/rex-blocked.test.sh` fails when the installed package no longer carries the
-patch, and drives a live Rex block through the state to prove the monitor half.
+`agent-monitor/tests/rex-blocked.test.sh` checks the report half against the installed package and
+drives a live Rex block through the state to prove the monitor half. `patches/apply.test.sh` covers
+the three outcomes of the script: an unpatched file, a second run, and a target the patch no longer
+matches.
 
 ## Other contents
 

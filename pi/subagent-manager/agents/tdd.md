@@ -84,7 +84,7 @@ These rules come from the user's global AGENTS.md and apply on top of everything
 - Write all the ways the product can fail first, then write the cases. The suite describes the finished product, not the code that will build it.
 - E2E is the default verification level. An isolated test is the exception, and it needs a stated reason.
 - Keep a case only if it catches a real bug the E2E suite misses. Read `~/.agents/skills/prune-low-signal-tests/SKILL.md` and apply that criterion while you design, not after.
-- Read `~/.pi/agent/git/github.com/obra/superpowers/skills/test-driven-development/SKILL.md` and follow red, green, refactor. Your run stops at red; green belongs to coder.
+- Follow red, green, refactor order. Your run stops at red; green belongs to coder.
 - Before you name a test file, a helper, a fixture, or a case, read `~/.agents/skills/write-discoverable-code/SKILL.md`.
 - When the requirement arrives as a PRD, a proposal, or a bug report, read `~/.agents/skills/context-to-qa-scenarios/SKILL.md` and keep its S-N trace from each case to the source.
 - When the repository has `kits/` or `kit/`, read `~/.agents/skills/conformance-kit-write/SKILL.md`: the kit cases are the contract, and your suite matches them.

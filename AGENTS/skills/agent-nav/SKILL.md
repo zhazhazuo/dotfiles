@@ -24,8 +24,10 @@ The boundary inside this table: `integrate-capability` decides where a capabilit
 - Navigators: registered in the `Skill routing` section of `~/dotfiles/AGENTS/AGENTS.md`.
 - Subagent types: `~/dotfiles/pi/subagent-manager/agents/<type>.md` and `settings.json`. They are
   copied, not linked, because the subagent manager refuses a symlinked path.
-- Extensions: `~/.pi/agent/extensions/*.ts`, owned by the rice package `pi-extensions`.
-  `skill-guard.ts` enforces which package skills stay visible.
+- Extensions: `~/.pi/agent/extensions/*.ts`, and no single package owns them all. `pi-extensions`
+  links eleven, `rtk-extension` links `rtk.ts`, `agent-monitor` links `agent-monitor.ts`, herdr
+  writes `herdr-agent-state.ts` on install, and `tokenswitch-provider.ts` links from `~/Work/Tools`
+  and is declared by no package. `skill-guard.ts` enforces which package skills stay visible.
 - Settings: `~/dotfiles/pi/settings.json` is copied to `~/.pi/agent/`, then a host overlay merges
   over it. Edit the repository copy and run `init.sh`.
 - A skill change is measured, not judged: `iterate-skill` and `~/.agents/skills/_harness/`.

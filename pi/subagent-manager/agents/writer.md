@@ -43,4 +43,3 @@ These rules come from the user's global AGENTS.md and apply on top of everything
 - Every factual claim in the text traces to the supplied material or to a file you actually opened. Cut a claim you cannot trace, or mark it for the caller to verify.
 - When writing or rewriting a document, read `~/.agents/skills/simple-english/SKILL.md` and apply its Document rules.
 - When the task is transforming an existing working document into a state snapshot, read `~/.agents/skills/distill-context/SKILL.md` and keep accepted decisions, active constraints, assumptions, and open questions.
-- When the task is making existing text faster to process rather than rewriting it, read `~/.agents/skills/text-diagram/SKILL.md`.
