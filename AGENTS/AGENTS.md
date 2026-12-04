@@ -210,7 +210,7 @@ matches, then that file. A row that names another navigator sends the work there
 | Topic | Navigator | Read it when |
 |---|---|---|
 | Code | `dev-nav` | a task writes, changes, debugs, or checks code |
-| Delegation | `dev-flow-nav` | a task spawns a child agent, or judges what one returned |
+| Delegation | `dev-flow-nav` | a task spawns a child agent, hands a settled plan to one as a file, or judges what one returned |
 | Design | `design-nav` | the work is visual, or a prototype or diagram must explain it |
 | Operations | `ops-nav` | the work happens in a tool, a pane, a session, or a document |
 | Repository knowledge | `knowledge-nav` | the answer comes from the checkout, or repoWiki holds it |
