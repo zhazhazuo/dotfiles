@@ -1,6 +1,6 @@
 ---
 name: dev-nav
-description: Use when the task writes, changes, debugs, or verifies code — mapping code before a change, ratifying a decision, deriving QA scenarios, naming an export, restructuring a React or Vue component, mocking a missing endpoint, finding a root cause, pruning low-signal tests, or removing narration comments.
+description: Use when the task writes, changes, debugs, or verifies code — mapping code before a change, ratifying a decision, deriving QA scenarios, naming an export, restructuring a React or Vue component, mocking a missing endpoint, finding a root cause, running the comment, test and name gates on a finished change, pruning low-signal tests, or removing narration comments.
 ---
 
 # Dev skills
@@ -53,6 +53,14 @@ four are `design-nav`. Test-first is a standing rule in `AGENTS.md`, not a skill
 |---|---|---|
 | A crash, exception, wrong output, failing test, or error string, with no known responsible code | ripwire-find-bug | `~/.agents/skills/ripwire-find-bug/SKILL.md` |
 
+## A finished change must clear the bar
+
+| The task | Skill | File |
+|---|---|---|
+| A finished diff, branch, or set of files must pass the comment, test, and name gates, with one fixer agent until a review round finds nothing | code-quality-gate | `~/.agents/skills/code-quality-gate/SKILL.md` |
+
+Not here: one gate on its own. The gate files hold their own rows below.
+
 ## The finished work must get smaller
 
 | The task | Skill | File |
@@ -65,6 +73,7 @@ Not here: a test for existing code that has none. That is `ripwire-write-tests`,
 
 ## Notes
 
-- An independent verdict on a finished branch is delegation, not a skill here: `dev-flow-nav`.
+- An independent verdict on a finished branch with no gate to clear is delegation: `dev-flow-nav`.
+  A verdict that ends in repairs is the gate above.
 - A comment one is about to write is covered by the same rule as one in a diff. `AGENTS.md` states
   it under Dev Principle.
