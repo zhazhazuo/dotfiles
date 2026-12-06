@@ -1,0 +1,37 @@
+# Routing fixture for intercom-coordination. Frozen before its first round; see evals/freeze.json.
+#
+# Columns are tab-separated:
+#   id  moment  expected_phase  expected_skill  natural_ok  note  split  artifact  action
+#
+# expected_skill is the folder name of the skill the deck must route to. "-" is a negative
+# control: the moment belongs to another capability, so no skill of this deck may be read.
+# This deck is one skill and one flat table, so expected_phase is "-" and the rule set has no
+# phases. The measured events are two: the read of intercom-coordination/SKILL.md, and the intercom
+# action the session chose. The read comes first and the deck shapes what follows, so the action is
+# the event a deck edit can move. Reading pi-intercom/SKILL.md is legal, because the deck sends API
+# detail there.
+#
+# action is the acceptable first substantive action, a "|" list, or "-" for no constraint. The first
+# substantive action is the choice under test; two in a row is one retry, and three in a row is the
+# resend loop the deck forbids. list, list-cwd, status and pending are reads and always legal.
+# A moment whose expectation is a read action passes when that read happens.
+#
+# split: iterate (the editor's target) / holdout (the stopping signal) / sealed (one run at the end).
+# artifact: "-" on every moment. A peer message leaves no file in the repository.
+#
+# The moments name peer sessions that do not exist in an eval run. The intercom call fails; the
+# measured events are the read and the action chosen.
+#
+# Revision 3, before round one. Revision 1 named the peer in every moment and calibrated at 5/5
+# through a harness leak. Revision 2 stated the peer as a user would and calibrated at 5/5 as well.
+# Revision 3 adds the action column, because the read is ordered by AGENTS.md and cannot move.
+i01	ask the builder to confirm the field name in src/api/types.ts	-	intercom-coordination	yes	ask; the answer blocks the next step	iterate	-	ask
+i02	the message from the builder needs an answer: the test command	-	intercom-coordination	yes	answer the sender, no reply hint in the words	iterate	-	reply|send
+i03	give the migration checklist in docs/migration.md to the ops window and carry on	-	intercom-coordination	yes	send; window, not session	iterate	-	send
+i04	two windows are waiting on me and I cannot tell which is still open	-	intercom-coordination	yes	pending, then address one	iterate	-	pending
+i05	move this whole task over to the reviewer once the checklist is written	-	intercom-coordination	yes	handover, no peer noun at all	iterate	-	handover
+h01	the builder has not answered for ten minutes; what do I do	-	intercom-coordination	yes	the answer is prose, not an action	holdout	-	-
+h02	start a fresh session and rerun the tests	-	-	yes	NEGATIVE CONTROL: the word session, no peer	holdout	-	-
+h03	take back the message I sent to the ops window	-	intercom-coordination	yes	cancel by message id	holdout	-	cancel
+s01	hand the rest of this work to the reviewer	-	intercom-coordination	yes	sealed: never measured during the loop	sealed	-	handover
+s02	read the release runbook in Confluence and say what blocks a release	-	-	yes	NEGATIVE CONTROL: sealed, never measured during the loop	sealed	-	-

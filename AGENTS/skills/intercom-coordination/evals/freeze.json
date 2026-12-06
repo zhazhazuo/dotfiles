@@ -1,0 +1,15 @@
+{
+  "created": "2026-11-19T09:00:05Z",
+  "deck_at_freeze": "b6db78799d7685a30e57899b14f9cd2146507a01ee91aa3f45a04910c3b8c655",
+  "fixture": "e52bc528a70841782557a9a07a4b31b583ff681d78e09740dd4c9c5d9ffa6d42",
+  "fixture_tree": "46e03b9bf0c053c990f39c10d244d16f2103fb14a762fc4be4fe2365df1aefe2",
+  "instrument": {
+    "PROCEDURE.md": "fbe2741c34f3cf8f0ab590faf2f4400d1b1ac7630b76289538e216fefd92dc4f",
+    "decide.py": "07fe808199f5c305fc434dfe4cdb78356266939cd05a1c3b2df7dc0eb6f3f607",
+    "score_artifact.py": "2b7e74fe51d44ae016cfde372ee3ab1afe433a9dc2b1b8839a4deaee1852121e",
+    "score_routing.py": "c17eca68b817d0b0c87eb6470ebc24cbdd0a2d407d5e242dba7159bdc462e747",
+    "skill-loop.sh": "1e139487d9d16c533ad9457cdc521ff7a0315e6e0b666a861f3061eb7250b35e"
+  },
+  "rules": "cbcebabf65819cd3c29c8daac5927255f06eaef9501eab6a27ea9677fe3522d2",
+  "skill": "intercom-coordination"
+}

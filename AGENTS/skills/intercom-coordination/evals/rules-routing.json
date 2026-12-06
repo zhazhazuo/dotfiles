@@ -1,0 +1,16 @@
+{
+  "skill": "intercom-coordination",
+  "deck_skill_name": "intercom-coordination",
+  "own_skills": [
+    "intercom-coordination"
+  ],
+  "external_skills": [
+    "pi-intercom"
+  ],
+  "orient_skills": [],
+  "delivery_skills": [
+    "pi-intercom"
+  ],
+  "phases": {},
+  "exempt_skill_names": []
+}
