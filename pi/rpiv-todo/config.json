@@ -1,5 +1,5 @@
 {
-  "maxWidgetLines": 12,
+  "maxWidgetLines": 6,
   "guidance": {
     "promptSnippet": "Keep the todo panel current before and during multi-step work.",
     "promptGuidelines": [
