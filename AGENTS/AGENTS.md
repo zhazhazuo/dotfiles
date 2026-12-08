@@ -135,6 +135,7 @@ github.com/oaustegard/claude-skills, tag `declauding-v0.13.0`.
 
 - Do not wait inside a bash call. Start the program as a background job with the `job` tool, then end your turn.
 - Put the readiness condition in the job command, not a duration: `job action=start command="until test -f report.json; do sleep 5; done"`.
+- A job command runs under bash, whatever your login shell is.
 - The wake message carries the exit code and the log tail. Read a running job with `job action=output`
   instead of waiting for it.
 - A started job gets one todo row, owned by `background-job`. The row shows the job in progress and
