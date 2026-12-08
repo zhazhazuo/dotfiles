@@ -28,7 +28,7 @@ applicable model prices before describing the result as monetary cost.
 4. Read `references/role-briefs.md` and prepare the context for the selected role.
 5. For a coder, read `references/execution-handoff.md` and complete the preflight before `agent_spawn`.
 6. Read `references/supervision.md` and set the first inspection interval before you spawn a costly child.
-7. Use `wait: false` for background children. Spawn independent children in one call.
+7. Use `wait: false` for every child. Spawn independent children in one call.
 8. End the turn without an immediate wait or poll. Completion and timeout events wake the parent.
 9. After completion, collect the final answer with `agent_output`. For file work, inspect the changed paths.
    Run the acceptance commands in the main thread. Record the collection and acceptance evidence.

@@ -20,10 +20,18 @@ set -euo pipefail
 ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 APPLY="$ROOT_DIR/apply.sh"
 PATCH_FILE="$ROOT_DIR/pi-subagent-manager-hide-cost.patch"
+NO_WAIT_PATCH="$ROOT_DIR/pi-subagent-manager-no-wait.patch"
 PACKAGE="pi-subagent-manager"
 TARGET="dist/ui/cost-footer.js"
-INSTALLED="$HOME/.pi/agent/npm/node_modules/$PACKAGE/$TARGET"
+INSTALLED_DIR="$HOME/.pi/agent/npm/node_modules/$PACKAGE"
+INSTALLED="$INSTALLED_DIR/$TARGET"
 MARKER="Local patch: the cost is not shown anywhere"
+NO_WAIT_TARGETS=(
+  dist/orch/prompt.js
+  dist/orch/runtime.js
+  dist/orch/tools.js
+  dist/index.js
+)
 
 WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' EXIT INT TERM
@@ -66,9 +74,14 @@ PY
 }
 
 install_variant() { # path to the file body
-  local source="$1"
+  local source="$1" target
   mkdir -p "$WORK/packages/$PACKAGE/$(dirname "$TARGET")"
   cp "$source" "$WORK/packages/$PACKAGE/$TARGET"
+  for target in "${NO_WAIT_TARGETS[@]}"; do
+    mkdir -p "$WORK/packages/$PACKAGE/$(dirname "$target")"
+    cp "$INSTALLED_DIR/$target" "$WORK/packages/$PACKAGE/$target"
+  done
+  (cd "$WORK/packages/$PACKAGE" && patch -R -p1 --silent <"$NO_WAIT_PATCH")
 }
 
 run_apply() {
@@ -79,7 +92,9 @@ run_apply() {
 unpatched "$WORK/unpatched.js"
 install_variant "$WORK/unpatched.js"
 if output=$(run_apply); then
-  if grep -q "applied to $PACKAGE" <<<"$output" && grep -qF "$MARKER" "$WORK/packages/$PACKAGE/$TARGET"; then
+  if grep -q "applied to $PACKAGE" <<<"$output" \
+    && grep -q "pi-subagent-manager-no-wait.patch: applied to $PACKAGE" <<<"$output" \
+    && grep -qF "$MARKER" "$WORK/packages/$PACKAGE/$TARGET"; then
     ok "applies to an unpatched file and writes the change"
   else
     nope "applies to an unpatched file and writes the change" "output: $output"
@@ -90,7 +105,8 @@ fi
 
 # ── Case 2: the same file, a second time ────────────────────────────────────
 if output=$(run_apply); then
-  if grep -q "already applied" <<<"$output"; then
+  if grep -q "already applied" <<<"$output" \
+    && grep -q "pi-subagent-manager-no-wait.patch: already applied" <<<"$output"; then
     ok "reports already applied on the second run"
   else
     nope "reports already applied on the second run" "output: $output"
@@ -99,7 +115,20 @@ else
   nope "reports already applied on the second run" "exit non-zero: $output"
 fi
 
-# ── Case 3: a target whose contents the patch does not match ────────────────
+# ── Case 3: a no-wait target whose contents the patch does not match ───────
+printf 'export const prompt = "updated";\n' >"$WORK/updated-prompt.js"
+cp "$WORK/updated-prompt.js" "$WORK/packages/$PACKAGE/dist/orch/prompt.js"
+if output=$(run_apply); then
+  nope "reports a no-wait patch that does not apply" "exit was 0: $output"
+else
+  if grep -q "pi-subagent-manager-no-wait.patch: does not apply" <<<"$output"; then
+    ok "reports a no-wait patch that does not apply, and exits non-zero"
+  else
+    nope "reports a no-wait patch that does not apply" "output: $output"
+  fi
+fi
+
+# ── Case 4: a cost target whose contents the patch does not match ───────────
 printf 'export function refresh(ctx) {\n  queueMicrotask(() => {});\n}\n' >"$WORK/updated.js"
 install_variant "$WORK/updated.js"
 if output=$(run_apply); then

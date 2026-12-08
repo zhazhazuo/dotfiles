@@ -113,7 +113,7 @@ The file holds one key:
 {
   "keepDeclared": ["read", "bash", "edit", "write", "grep", "find", "ls",
                    "todo", "ask_user_question", "codemode", "tool_search", "run_tool",
-                   "agent_types", "agent_spawn", "agent_steer", "agent_wait",
+                   "agent_types", "agent_spawn", "agent_steer",
                    "agent_status", "agent_output", "agent_update", "agent_pause",
                    "agent_stop"]
 }
@@ -137,6 +137,7 @@ context no longer matches needs a new target and no repair of its own.
 | Patch | Why |
 |---|---|
 | `pi-subagent-manager-hide-cost.patch` | The manager hardcodes a 💵, 🪙 or 👛 glyph into every cost value it publishes (`dist/ui/cost-footer.js:75`), and `costIcon` takes only those three icons, so no setting leaves the footer clean. The patch makes `refresh()` publish nothing, which removes the footer item, the status key and the widget value together. `costDisplay` stays in the managed settings and becomes inert. |
+| `pi-subagent-manager-no-wait.patch` | The opportunistic prompt permits foreground waits and `agent_wait`. The patch requires `wait:false` in the tool schema, removes wait permissions from the root prompt, child prompt, tool descriptions, and event messages, and keeps the opportunistic delegation policy. |
 
 The questionnaire carried a second patch until `@juicesharp/rpiv-ask-user-question` 2.16.0, which
 declares the blocked report itself at `ask-user-question.ts:333-340`. That patch is gone, and so is

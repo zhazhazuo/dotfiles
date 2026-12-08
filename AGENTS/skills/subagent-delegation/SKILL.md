@@ -16,6 +16,9 @@ prefix. Shared static instructions can still produce cache reads in the child's 
 
 Keep small, sequential, or tightly coupled work in the main session. Delegate a substantial independent work
 package. Do not split one coherent change into tiny children only because their files differ.
+Use `agent_spawn` with `wait: false` for every child. Never call `agent_wait` or use a foreground spawn.
+After dispatch, continue only independent work, then end the turn. If the next useful step requires a child
+result, do that work in the main thread instead of spawning.
 
 Resume the same child with `agent_steer` for corrections and related follow-up while its context remains
 focused. Use a fresh child for a new task or when the retained history is irrelevant. Do not retain a child for

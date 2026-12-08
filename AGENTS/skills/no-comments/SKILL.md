@@ -17,8 +17,8 @@ Use the caller's files or diff. Otherwise use the working-tree diff against the 
 ## Steps
 
 1. Spawn one `comment-sicko` child with `agent_spawn`, type `comment-sicko`, path
-   `/root/comments/<target>`. The task names the scope, the base branch, and nothing else: that
-   agent holds its own rules. Wait for its report.
+   `/root/comments/<target>`, and `wait: false`. The task names the scope, the base branch, and nothing else: that
+   agent holds its own rules. End the turn. Collect its report with `agent_output` after the completion event.
 2. Judge the report with `references/acceptance.md`. Reject application-code edits, scope escapes,
    wrong exception claims, and flags that treat deliberate code as guilty. Audit the suppressions
    the child missed: a correctness or safety suppression is a `MUST KILL`. Trace an `IMPORTANT` or
@@ -26,8 +26,8 @@ Use the caller's files or diff. Otherwise use the working-tree diff against the 
    still ambiguous is deleted. Rerun one rejected report with the failure named, and reject a second
    with the failure reported open.
 3. Fix a trivial accepted flag directly: delete a dead path, drop a parameter, call the real API.
-   When a fix needs a shape, spawn the `architect` type once for the accepted set and its
-   surrounding code, then stop at its sketch.
+   When a fix needs a shape, spawn the `architect` type once with `wait: false` for the accepted set and its
+   surrounding code. End the turn, then stop at its sketch after the completion event.
 4. Implement the smallest root-cause fix in scope. The root cause is the first place the system did
    what it should not do, not the place the symptom appeared. Do not guard a state that should never
    exist, and do not bolt on symptom guards. A constraint the change cannot reach stays out of

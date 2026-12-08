@@ -11,9 +11,9 @@ test edit and its failing run. Use 300000 ms for a coder with stated setup or or
 above 300000 ms. These values are inspection intervals, not deadlines. The timeout reports status and does not
 stop the child.
 
-Use `wait: false` for a background child, including a single coder. Spawn each independent child with
-`wait: false`. Do not call `agent_wait` or poll immediately. End the turn and let the completion or timeout event
-wake the parent.
+Use `wait: false` for every child, including a single coder. Spawn each independent child with
+`wait: false`. Never call `agent_wait` or use a foreground spawn. End the turn and let the completion or timeout event
+wake the parent. If the next useful step requires a child result, do that work in the main thread instead of spawning.
 
 Evidence falls into three classes:
 

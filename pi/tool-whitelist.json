@@ -16,7 +16,6 @@
     "agent_types",
     "agent_spawn",
     "agent_steer",
-    "agent_wait",
     "agent_status",
     "agent_output",
     "agent_update",

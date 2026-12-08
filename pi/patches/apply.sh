@@ -6,6 +6,7 @@
 # every cost value it publishes, and `costIcon` takes only those three icons, so
 # no setting leaves the footer clean. The patch makes `refresh()` publish
 # nothing, which removes the footer item, the status key and the widget value.
+# A second patch requires background spawns and removes `agent_wait`.
 #
 # The questionnaire needed a patch of its own until release 2.16.0, which
 # declares the `blocked` report that pi raises over OSC 7501. That patch is gone.
@@ -26,10 +27,15 @@ packages="${PI_NODE_MODULES_DIR:-$HOME/.pi/agent/npm/node_modules}"
 # prompt with yes, so a reverse dry-run exits 0 on a file the patch never
 # touched.
 holds_change() {
-	local target="$1" patch_file="$2" line
-	while IFS= read -r line; do
-		grep -Fqx -- "$line" "$target" || return 1
-	done < <(sed -n '/^+++ /d; s/^+//p' "$patch_file")
+	local dir="$1" patch_file="$2" entry target line
+	while IFS= read -r entry; do
+		target=${entry%%$'\t'*}
+		line=${entry#*$'\t'}
+		grep -Fqx -- "$line" "$dir/$target" || return 1
+	done < <(awk '
+		/^\+\+\+ b\// { target = substr($0, 7); next }
+		/^\+/ { print target "\t" substr($0, 2) }
+	' "$patch_file")
 	return 0
 }
 
@@ -41,34 +47,46 @@ apply() {
 		return 0
 	fi
 
-	local target patched
-	target=$(sed -n 's/^+++ b\///p' "$patch_file" | head -1)
-	if [[ -z "$target" ]]; then
+	local targets=()
+	while IFS= read -r target; do
+		targets+=("$target")
+	done < <(sed -n 's/^+++ b\///p' "$patch_file")
+	if [[ "${#targets[@]}" -eq 0 ]]; then
 		printf 'fail %s: patch declares no target\n' "$(basename "$patch_file")"
 		return 1
 	fi
-	if [[ ! -f "$dir/$target" ]]; then
-		printf 'fail %s: %s is not in %s\n' "$(basename "$patch_file")" "$target" "$package"
-		return 1
-	fi
+	local target
+	for target in "${targets[@]}"; do
+		if [[ ! -f "$dir/$target" ]]; then
+			printf 'fail %s: %s is not in %s\n' "$(basename "$patch_file")" "$target" "$package"
+			return 1
+		fi
+	done
 
-	# Forward-apply to a copy and judge by content, so a patch that looks
-	# already applied to `patch` is still decided by the bytes on disk.
 	local probe probe_dir
 	probe=$(mktemp -d "$dir/.apply-probe.XXXXXX")
 	probe_dir="$dir/$(basename "$probe")"
-	mkdir -p "$probe_dir/$(dirname "$target")"
-	cp "$dir/$target" "$probe_dir/$target"
-	if (cd "$probe_dir" && patch -p1 -N -s <"$patch_file" >/dev/null 2>&1) \
-		&& ! cmp -s "$dir/$target" "$probe_dir/$target"; then
+	for target in "${targets[@]}"; do
+		mkdir -p "$probe_dir/$(dirname "$target")"
+		cp "$dir/$target" "$probe_dir/$target"
+	done
+	local patched=1 changed target
+	if (cd "$probe_dir" && patch -p1 -N -s <"$patch_file" >/dev/null 2>&1); then
 		patched=0
-	else
-		patched=1
+		for target in "${targets[@]}"; do
+			if ! cmp -s "$dir/$target" "$probe_dir/$target"; then
+				changed=1
+				break
+			fi
+		done
+		if [[ "${changed:-0}" -eq 0 ]]; then
+			patched=1
+		fi
 	fi
 	rm -rf "$probe_dir"
 
 	if [[ "$patched" == "1" ]]; then
-		if holds_change "$dir/$target" "$patch_file"; then
+		if holds_change "$dir" "$patch_file"; then
 			printf 'ok   %s: already applied\n' "$(basename "$patch_file")"
 			return 0
 		fi
@@ -85,3 +103,5 @@ apply() {
 # "none", so the only way to keep the footer free of it is to publish nothing.
 apply "pi-subagent-manager" \
 	"$here/pi-subagent-manager-hide-cost.patch"
+apply "pi-subagent-manager" \
+	"$here/pi-subagent-manager-no-wait.patch"
