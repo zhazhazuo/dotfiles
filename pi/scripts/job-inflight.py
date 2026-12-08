@@ -134,7 +134,7 @@ def find_starts(entries):
         elif role == "toolResult" and message.get("toolCallId") in pending:
             row = pending.pop(message.get("toolCallId"))
             text = content_text(message)
-            match = re.match(r"started (\S+) \((.*?)\);", text)
+            match = re.match(r"started (\S+) \((.*?)\)[;:]", text)
             if match:
                 row["jobId"] = match.group(1)
                 row["label"] = match.group(2)
