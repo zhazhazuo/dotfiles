@@ -1,6 +1,6 @@
 ---
 name: ops-nav
-description: Use when the task involves Confluence pages, plan or code review in a pane, pi-loop evidence, anti-slop oxlint plugins, writing documentation in plain or Simplified Technical English, distilling a working document into a state snapshot, grilling a plan or decision, interviewing the user to settle a plan with selectable option buttons, coordinating pi sessions, Rex panes, browser automation with the agent_browser tool, preparing or creating a VCN release pull request and resolving its pre-flight codes, or integrating a newly installed skill, tool, or extension into the agent setup.
+description: Use when the task involves Confluence pages, plan or code review in a pane, pi-loop evidence, anti-slop oxlint plugins, writing documentation in plain or Simplified Technical English, distilling a working document into a state snapshot, grilling a plan or decision, interviewing the user to settle a plan with selectable option buttons, coordinating pi sessions, Rex panes, running a team of peer pi sessions in Rex tabs, browser automation with the agent_browser tool, preparing or creating a VCN release pull request and resolving its pre-flight codes, or integrating a newly installed skill, tool, or extension into the agent setup.
 ---
 
 # Ops skills
@@ -37,6 +37,7 @@ Not here: a set of decisions already made, waiting for the human to confirm them
 |---|---|---|
 | Arrange panes and tabs, run a command there, read its output, drive a connected terminal app | rex | `~/.agents/skills/rex/SKILL.md` |
 | List, message, ask, or hand work to another local pi session | pi-intercom | `~/Research/pi-intercom/skills/pi-intercom/SKILL.md` |
+| Run a team of peer pi sessions for one goal, each builder in its own Rex tab under the session "Agents Team" | the `team` tool | no file to read; the extension is `~/.pi/agent/extensions/team.ts` |
 | Drive a browser: open a page, read page refs, click, type, screenshot, record | pi-agent-browser-native | `~/.pi/agent/npm/node_modules/pi-agent-browser-native/README.md` |
 | Read pi-loop evidence or status, or route a loop refinement | pi-loop | `~/Research/pi-psyduck/skills/pi-loop/SKILL.md` |
 | Install, configure, update, or migrate vendored anti-slop Oxlint plugins | install-anti-slop | `~/.agents/skills/install-anti-slop/SKILL.md` |

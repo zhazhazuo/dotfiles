@@ -20,6 +20,7 @@
     "agent_output",
     "agent_update",
     "agent_pause",
-    "agent_stop"
+    "agent_stop",
+    "team"
   ]
 }
