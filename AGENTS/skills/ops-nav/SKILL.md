@@ -37,7 +37,7 @@ Not here: a set of decisions already made, waiting for the human to confirm them
 |---|---|---|
 | Arrange panes and tabs, run a command there, read its output, drive a connected terminal app | rex | `~/.agents/skills/rex/SKILL.md` |
 | List, message, ask, or hand work to another local pi session | pi-intercom | `~/Research/pi-intercom/skills/pi-intercom/SKILL.md` |
-| Run a team of peer pi sessions for one goal, each builder in its own Rex tab under the session "Agents Team" | agent-team-orchestration | `~/.agents/skills/agent-team-orchestration/SKILL.md` |
+| Run a team of peer pi sessions for one goal, each builder in its own Rex tab under the session "Agents Team" | one-team | `~/.agents/skills/one-team/SKILL.md` |
 | Drive a browser: open a page, read page refs, click, type, screenshot, record | pi-agent-browser-native | `~/.pi/agent/npm/node_modules/pi-agent-browser-native/README.md` |
 | Read pi-loop evidence or status, or route a loop refinement | pi-loop | `~/Research/pi-psyduck/skills/pi-loop/SKILL.md` |
 | Install, configure, update, or migrate vendored anti-slop Oxlint plugins | install-anti-slop | `~/.agents/skills/install-anti-slop/SKILL.md` |

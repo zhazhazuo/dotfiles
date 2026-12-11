@@ -1,5 +1,5 @@
 ---
-name: agent-team-orchestration
+name: one-team
 disable-model-invocation: true
 description: Use when this session must run a team of peer pi sessions for one goal, with each builder in its own Rex tab under the Rex session "Agents Team", or when such a team must be extended, repaired, or read.
 ---
