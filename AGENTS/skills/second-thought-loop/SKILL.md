@@ -1,6 +1,6 @@
 ---
 name: second-thought-loop
-description: Use when a plan, decision, document, diagnosis, or set of raw artifacts needs an independent judgement before someone acts on it — write one self-contained brief, spawn a second-thought child at a fresh path, reuse that same child for each revision, and act on the falsifier rather than on the verdict alone.
+description: Use when a plan, decision, document, diagnosis, or set of raw artifacts needs an independent judgement before someone acts on it — write one self-contained brief, spawn a second-thought child at a fresh path, reuse that same child for each revision, and run rounds until the verdict is `stands` or round 10.
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,9 @@ disable-model-invocation: true
 The main thread prepares the case. One `second-thought` child judges it. The same child judges
 every revision, because it holds the earlier rounds and the objections it made in them. The main
 thread runs the falsifier and decides.
+
+The loop stops on two events only: the verdict is `stands`, or round 10 has an answer. A
+`stands-with-caveat` verdict does not stop it.
 
 Cost. One reused child pays the brief once. A new child per round pays the whole brief again and
 forgets which objections it already raised.
@@ -92,6 +95,7 @@ Spawn with `wait: false` and end the turn. Completion arrives as a message event
 Send the next round with `agent_steer` on the same path. A round follows a change, not an
 agreement: send it when the answer named a defect you then changed the target to answer. Do not
 send one to confirm a reading, and do not send one for a defect you will record and accept instead.
+That accepted defect ends the loop before round 10, and it goes in the final report.
 Three rules hold for every round.
 
 Send the whole revised target, not a diff of it. The child judges the text it is handed.
@@ -119,14 +123,29 @@ block, and the run that followed refuted the earlier conclusion.
 
 Stop at the first of these two conditions:
 
-- the falsifier settles the objection, and the answer names no defect you will change
-- two rounds repeat one objection
+- the verdict is `stands`
+- round 10 has an answer
 
-On the second condition, act on the objection or drop the target. Do not send a third revision.
+`stands-with-caveat` continues the loop. The caveat names a condition the target must meet, and the
+next revision meets it. `does-not-stand` continues the loop too: the objection is the next
+revision's work.
 
-Record each round on the todo board: the round number, the objection, each `others:` line, and each
-falsifier result. That record is how a repeated objection becomes visible, and it is what the next
-session reads.
+Count the rounds in the steer text. The answer to the first task is round 1, and each revision
+takes the next number.
+
+A repeated objection does not stop the loop. It shows that the last revision did not answer that
+objection. Send the next round only with a change that answers it another way, and name the earlier
+round that raised it.
+
+At round 10, stop and report these to the human: the last verdict, the surviving objection, the
+caveat condition when the verdict carried one, every falsifier result, and the number of rounds.
+Do not send round 11. The caveat condition stays in the report when it sits outside the caller's
+control, because the human decides what to do with it. A loop that ended earlier because the caller
+accepted an objection reports that objection and the verdict that named it.
+
+Record each round on the todo board: the round number, the verdict, the objection, each `others:`
+line, and each falsifier result. That record is how a repeated objection becomes visible, and it is
+what the next session reads.
 
 The human decides what to do with the evidence. A `stands` verdict does not authorise a change, and a
 `does-not-stand` verdict does not cancel one.
@@ -139,4 +158,17 @@ The human decides what to do with the evidence. A `stands` verdict does not auth
 | `needs-input: <field>` | supply the missing field in the next steer. Do not judge the target yourself. |
 | a fix, a rewrite, or a replacement design | the answer left the boundary. Restate the boundary and ask again for the four fields. |
 | `mechanism` names the symptom, not the cause | ask for one sentence that names the cause and how it produces the wrong outcome. |
-| `stands` on every round | read the `objection` line. An empty or invented objection means that round carried no case. |
+| `stands-with-caveat` on several rounds | the loop continues. The caveat is the next revision's work, and it is the last line of the round-10 report. |
+| `stands` on every round | read the `objection` line. An empty or invented objection means that round carried no case, and `stands` is the only early exit from the loop. |
+
+## 8. What the agent monitor shows
+
+The agent monitor marks a run that spawns a `second-thought` child, or steers a path that ends in
+`-second-thought`, as a wait. The finish of that run shows an idle dot and asks the human for
+nothing. The last run of a loop makes no such call, so its finish asks for a review.
+
+That classification rests on the rule in sections 4 and 5: end the turn after a spawn or a steer.
+A run that spawns the child and finishes the loop in the same run shows no ready state.
+
+Rex still receives pi's `done` report at the end of every round, and its tab marks the pane as
+finished. That is outside the monitor.
