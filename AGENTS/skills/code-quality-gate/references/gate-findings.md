@@ -2,6 +2,11 @@
 
 One review pass per gate. Each pass ends with a finding list, not a verdict.
 
+The three passes run at the same time. Send the scope commands once, then the searches and reads
+for G1, G2, and G3 in one batch of tool calls. A pass that needs a long command starts it as a
+background job in the same message as its next review calls. Merge the three lists when the last
+job ends.
+
 ## Scope
 
 Default scope is the diff against the base branch. A named path set replaces it.
@@ -62,9 +67,9 @@ parameter becomes a type, a name, or a check. State the shape in `Repair`.
 Two questions per test, each with evidence.
 
 1. Q1: name the defect this test fails on. No named defect means Q1 is no.
-2. Q2: inject that defect and run the E2E suite. E2E fails means Q2 is yes. Run Q2 only on a green
-   E2E baseline, because a red suite fails the injection for its own reason and every test then
-   reads as caught.
+2. Q2: inject that defect and start the E2E suite as a background job, in the same message as the
+   next review calls. E2E fails means Q2 is yes. Run Q2 only on a green E2E baseline, because a red
+   suite fails the injection for its own reason and every test then reads as caught.
 
 | Q1 real bug | Q2 E2E catches | Finding |
 |---|---|---|

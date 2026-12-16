@@ -38,7 +38,7 @@ Add these instructions in the brief:
 
 1. `agent_output` for the final answer.
 2. `git status` and `git diff --stat` on the scope paths.
-3. Run the `commands` in the main thread and record the exit codes.
+3. Send the `commands` as background jobs, as step 2 of the loop does, and record the exit codes.
 4. Review the new diff from scratch, with `references/gate-findings.md`. The child's claim that it
    fixed a finding is not the review.
 
