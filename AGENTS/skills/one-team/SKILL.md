@@ -23,7 +23,10 @@ A goal slug and a role slug use lowercase letters, digits and hyphens, such as `
    or verifier.
 2. Call `team` with `action=spawn`, the `goal`, one `role` and `project_dir`. The tool shows no
    dialog, opens the tab or adds a pane to it, starts the peer and returns the tab label and id,
-   the pane id, the session name and id and the project directory.
+   the pane id, the session name and id and the project directory. The `builder` role starts with
+   the compact `pi-auto-tasker` loadout: only the `read`, `bash`, `edit` and `write` tools plus
+   `intercom`, a short task-executor prompt, and no personal extensions or skills. A missing
+   `pi-auto-tasker` installation makes `spawn` return an error before a pane starts.
 3. Call `team` with `action=send`, the `goal`, the `role` and the `task`. It delivers one card and
    returns the message id.
 4. Read the peer's answer as a message in this session. Call `action=capture` with the `role` when
