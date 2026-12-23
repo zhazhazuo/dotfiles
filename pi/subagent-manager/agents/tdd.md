@@ -12,7 +12,7 @@ description: >-
 thinkingLevel: xhigh
 color: warning
 models:
-  - qoder/Qwen4-Max
+  - qoder/Qwen4-Max-Enterprise
 tools:
   allow:
     - read

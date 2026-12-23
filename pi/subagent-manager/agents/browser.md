@@ -6,7 +6,7 @@ description: >-
   inspect Electron apps. Use for any task that needs a real browser or current
   page state. Not for repository edits, code review, or prose.
 models:
-  - qoder/DeepSeek-Flash
+  - qoder/DeepSeek-Flash-Enterprise
 thinkingLevel: high
 color: accent
 tools:

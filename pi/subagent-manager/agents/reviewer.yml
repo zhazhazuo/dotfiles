@@ -1,6 +1,6 @@
 name: reviewer
 models:
-  - qoder/Qwen4-Max
+  - qoder/Qwen4-Max-Enterprise
 thinkingLevel: high
 tools:
   block:

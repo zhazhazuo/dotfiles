@@ -1,6 +1,6 @@
 name: tasker
 models:
-  - qoder/MiniMax-M3.1-Flash
+  - qoder/MiniMax-M3.1-Flash-Enterprise
 tools:
   block:
     - agent_update

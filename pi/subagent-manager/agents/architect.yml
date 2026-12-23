@@ -1,6 +1,6 @@
 name: architect
 models:
-  - qoder/GLM-5.3
+  - qoder/GLM-5.4-Enterprise
 thinkingLevel: max
 tools:
   allow:

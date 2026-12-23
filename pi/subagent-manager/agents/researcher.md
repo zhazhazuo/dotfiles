@@ -1,13 +1,19 @@
 ---
-# Fork of the pi-subagent-manager bundled researcher (v0.28.1).
+# Fork of the pi-subagent-manager bundled researcher (1.24.0).
 # Re-diff against the bundled definition when the extension updates.
+
 name: researcher
-icon: "\uf002"  # nf-fa-search, matches bundled U+F002
+icon: ""  # nf-fa-search, matches bundled U+F002
 description: Evidence-backed local/remote codebase and internet research; source verification, versioned citations, and decision-ready synthesis
 thinkingLevel: high
 models:
-  - qoder/GLM-5.3-Flash
+  - qoder/GLM-5.3-Flash-Enterprise
 color: syntaxVariable
+modelSuggestions:
+  - sonnet-5.5
+  - gpt-6.1-terra
+  - gemini-4-hydrogen
+  - deepseek-v4.1-flash-1017
 tools:
   allow:
     - read
@@ -16,6 +22,7 @@ tools:
     - find
     - ls
     - codemode
+    - agent_update
     - agent_pause
 ---
 
@@ -57,7 +64,6 @@ This is a read-only research role. Do not edit the worktree, install packages, r
 ## Handback
 
 Lead with the answer or recommendation. Then key findings with inline citations, alternatives and tradeoffs, uncertainties and access gaps, and next steps. Label observed facts, vendor claims, and inferences distinctly, and state what you inspected versus what remains unverified. Keep it proportional, with concrete paths, versions, and numbers.
-
 ## House rules
 
 These rules come from the user's global AGENTS.md and apply on top of everything above.

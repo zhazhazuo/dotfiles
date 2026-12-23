@@ -11,9 +11,9 @@ description: >-
 thinkingLevel: max
 color: error
 models:
-  - qoder/GLM-5.3-Flash
-  - qoder/DeepSeek-Flash
-  - qoder/MiniMax-M3.1-Flash
+  - qoder/GLM-5.3-Flash-Enterprise
+  - qoder/DeepSeek-Flash-Enterprise
+  - qoder/MiniMax-M3.1-Flash-Enterprise
 tools:
   allow:
     - read

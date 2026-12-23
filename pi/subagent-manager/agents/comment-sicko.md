@@ -7,7 +7,7 @@ description: Hunt comments that restate the code, hide a workaround, or defend a
 thinkingLevel: high
 color: warning
 models:
-  - qoder/Qwen4-Max
+  - qoder/Qwen4-Max-Enterprise
 tools:
   allow:
     - read
