@@ -133,15 +133,20 @@ github.com/oaustegard/claude-skills, tag `declauding-v0.13.0`.
 
 ### Waiting for a program
 
-- Do not wait inside a bash call. Start the program as a background job with the `job` tool, then end your turn.
+- Do not run a finite command expected to exceed 30 seconds in foreground `bash`, either directly
+  or through `tools.bash` in `codemode`. Start it with `job action=start`, then end the turn when
+  the next step depends on the job result. The exit code and the log tail arrive as a wake message.
 - Put the readiness condition in the job command, not a duration: `job action=start command="until test -f report.json; do sleep 5; done"`.
 - A job command runs under bash, whatever your login shell is.
-- The wake message carries the exit code and the log tail. Read a running job with `job action=output`
-  instead of waiting for it.
+- For a server or daemon that never exits, do not wait for an exit wake. Start it with `job action=start`,
+  continue independent work, and stop it with `job action=stop` (or keep an explicitly detached
+  process outside `job`).
+- Read a running job with `job action=output` instead of waiting for it.
 - A started job gets one todo row, owned by `background-job`. The row shows the job in progress and
   closes with its exit code, so the panel lists the background work still running.
-- A bash command that sleeps 15 seconds or more is blocked. `PI_WAIT_GUARD=off` lifts the block for
-  the rest of the session.
+- A bash command that sleeps 15 seconds or more is blocked, and a long test, install, or run_e2e.py
+  command without a timeout of 60 seconds or less is blocked by the long-command guard.
+  `PI_WAIT_GUARD=off` lifts both blocks for the rest of the session.
 
 ### Subagents
 
