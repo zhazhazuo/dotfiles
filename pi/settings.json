@@ -72,5 +72,9 @@
     "{\"source\":\"npm:@pi-kaush/pi-tool-call-markers\",\"scope\":\"user\"}": "0.3.24",
     "{\"source\":\"npm:pi-memory\",\"scope\":\"project\"}": "0.4.2"
   },
-  "quietStartup": true
+  "quietStartup": true,
+  "extensions": [
+    "-builtin:codemode",
+    "-builtin:tool-search"
+  ]
 }
