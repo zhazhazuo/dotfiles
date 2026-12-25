@@ -230,7 +230,7 @@ matches, then that file. A row that names another navigator sends the work there
 | Code | `dev-nav` | a task writes, changes, debugs, or checks code |
 | Delegation | `dev-flow-nav` | a task spawns a child agent, hands a settled plan to one as a file, or judges what one returned |
 | Design | `design-nav` | the work is visual, or a prototype or diagram must explain it |
-| Operations | `ops-nav` | the work happens in a tool, a pane, a session, a document, or a team of peer sessions |
+| Operations | `ops-nav` | the work happens in a tool, a pane, a session, a document, a team of peer sessions, or a reading list for Kindle |
 | Repository knowledge | `knowledge-nav` | the answer comes from the checkout, or repoWiki holds it |
 | Agent setup | `agent-nav` | a file that configures this agent changes |
 
