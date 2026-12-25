@@ -18,7 +18,6 @@ not resolve here, so the tree holds the version a run of `init.sh` restores.
 | `extensions/skill-guard.ts` | `rice-configuration/packages/pi-extensions/files/extensions/skill-guard.ts` |
 | `extensions/hide-tool-declarations.ts` | `rice-configuration/packages/pi-extensions/files/extensions/hide-tool-declarations.ts` |
 | `extensions/peer.ts` | `rice-configuration/packages/pi-extensions/files/extensions/peer.ts` |
-| `extensions/browser-instruction-broker.ts` | `rice-configuration/packages/pi-extensions/files/extensions/browser-instruction-broker.ts` |
 | `extensions/ask-user-attention.ts` | `rice-configuration/packages/pi-extensions/files/extensions/ask-user-attention.ts` |
 | `extensions/herdr-pi-step.ts` | `rice-configuration/packages/pi-extensions/files/extensions/herdr-pi-step.ts` |
 | `extensions/herdr-subagents-running.ts` | `rice-configuration/packages/pi-extensions/files/extensions/herdr-subagents-running.ts` |
@@ -58,7 +57,6 @@ the version a run of `init.sh` restores.
 | `hide-tool-declarations.ts` | Hides 44 of the 64 declarations but keeps every hidden tool callable. Adds the `hidden_tools` prompt section and the `/tool-whitelist` command. |
 | `skill-guard.ts` | Adds `disable-model-invocation: true` to the skills a configured package provides, and to a real directory under `~/.agents/skills`. An entry in `skillGuard.keepVisible` exempts every skill under the path it names. A symlinked skill is skipped, so all six navigators stay visible without an entry. |
 | `peer.ts` | Adds `/peer <session> <task>`, which lists the live pi-intercom roster and passes a task to another pi session. |
-| `browser-instruction-broker.ts` | Stops `pi-agent-browser-native` from injecting its ~36 KB browser playbook into every prompt. The playbook moves to the `browser` subagent definition. |
 | `ask-user-attention.ts` | Reports "blocked on human" to Herdr while pi waits for a reply to a blocking prompt. Rex needs no bridge of its own: the terminal reads pi's OSC 7501 report, which `@juicesharp/rpiv-ask-user-question` 2.16.0 supplies itself. |
 | `herdr-pi-step.ts` | Shows what the focused pi session is doing in the Herdr tab bar. |
 | `herdr-subagents-running.ts` | Reports "subagents running" to Herdr while the root session waits on background threads. |

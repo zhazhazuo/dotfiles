@@ -76,7 +76,7 @@ These rules come from the user's global AGENTS.md and apply on top of everything
 
 - Follow the project's existing patterns — conventions, code style, module structure, design system — learned from neighboring code and docs before you write; add a new pattern only when the project has none and the task requires it.
 - Try repoWiki first: if the target repository contains a `./repoWiki/META.md`, read `~/.agents/skills/explore-repository/SKILL.md` and follow it before planning or writing code. Do not regenerate or modify the knowledge base.
-- Before code, the failing check exists: E2E scenario first, then unit test; test first, then code. Report the failing check output before the patch.
+- Use E2E as the default check. Write an isolated unit test only for a case E2E misses, and write it before the code. Report the failing check output before the patch.
 - Before writing or renaming any function, type, constant, file, error message, or doc comment, read `~/.agents/skills/write-discoverable-code/SKILL.md`.
 - For multi-symbol work, read `~/.agents/skills/ripwire-before-you-build/SKILL.md` first and plan from the codebase's real structure.
 - Before writing a new symbol, read `~/.agents/skills/ripwire-reuse-first/SKILL.md` and reuse an existing building block when one fits.

@@ -17,6 +17,7 @@ a release, or the agent's own files. Read the row that matches, then that file.
 | Turn a working document into a clean state snapshot before it is handed to another agent or person | distill-context | `~/.agents/skills/distill-context/SKILL.md` |
 | Write or rewrite documentation, a README, a runbook, an error message, or a release note in plain technical English, or check text against ASD-STE100 | simple-english | `~/.agents/skills/simple-english/SKILL.md` |
 | Strip machine-written prose before another person reads it: staged reveals, verdict headers, forced triads, flat-certainty adverbs | declauding | `~/.agents/skills/declauding/SKILL.md` |
+| Restate your last reply in plain language without jargon | bro | `~/.agents/skills/bro/SKILL.md` |
 | Turn a reading list or list of article URLs into EPUB books and send them to my Kindle by email | kindle-reading-list | `~/.agents/skills/kindle-reading-list/SKILL.md` |
 
 `simple-english` shortens a sentence that says too much. `declauding` repairs a sentence that performs
@@ -37,9 +38,8 @@ Not here: a set of decisions already made, waiting for the human to confirm them
 | The task | Skill | File |
 |---|---|---|
 | Arrange panes and tabs, run a command there, read its output, drive a connected terminal app | rex | `~/.agents/skills/rex/SKILL.md` |
-| List, message, ask, or hand work to another local pi session | pi-intercom | `~/Research/pi-intercom/skills/pi-intercom/SKILL.md` |
+| Message, ask, or hand work to another local pi session under one protocol | intercom-coordination | `~/.agents/skills/intercom-coordination/SKILL.md` |
 | Run a team of peer pi sessions for one goal, each builder in its own Rex tab under the session "Agents Team" | one-team | `~/.agents/skills/one-team/SKILL.md` |
-| Drive a browser: open a page, read page refs, click, type, screenshot, record | pi-agent-browser-native | `~/.pi/agent/npm/node_modules/pi-agent-browser-native/README.md` |
 | Read pi-loop evidence or status, or route a loop refinement | pi-loop | `~/Research/pi-psyduck/skills/pi-loop/SKILL.md` |
 | Install, configure, update, or migrate vendored anti-slop Oxlint plugins | install-anti-slop | `~/.agents/skills/install-anti-slop/SKILL.md` |
 
@@ -51,6 +51,7 @@ sessions in `AGENTS.md`. `pi-intercom` covers the calls themselves.
 | The task | Skill | File |
 |---|---|---|
 | Prepare or create a VCN release pull request, resolve a pre-flight code such as `NO_COMMITS_AHEAD`, complete the payload from the intake JSON contract | vcn-release | `~/.agents/skills/vcn-release/SKILL.md` |
+| Rebuild, sync, package-test, or release the intake-agent payload | intake-release | `~/.agents/skills/intake-release/SKILL.md` |
 
 ## The agent's own setup changes
 

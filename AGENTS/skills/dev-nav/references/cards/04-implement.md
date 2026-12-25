@@ -12,7 +12,7 @@ every skill whose condition matches, and only those.
 ## Enter
 
 - The behavior is specified (phase 3), or the change is not test-coverable.
-- A failing test exists, because test-first is the standing rule from `AGENTS.md`.
+- A failing check exists first: E2E by default, or an isolated unit test written first for a case E2E misses.
 
 ## Exit artifact
 

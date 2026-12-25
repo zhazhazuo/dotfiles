@@ -32,6 +32,8 @@ Not here: grilling the plan, or asking the human to pick between options. Both a
 | The task | Skill | File |
 |---|---|---|
 | Compare a spec, PRD, or bug report against the code and write the QA scenarios with stable S-identifiers | context-to-qa-scenarios | `~/.agents/skills/context-to-qa-scenarios/SKILL.md` |
+| Draft or iterate the root design kit for a project | conformance-kit | `~/.agents/skills/conformance-kit/SKILL.md` |
+| Write executable member cases into a kit | conformance-kit-write | `~/.agents/skills/conformance-kit-write/SKILL.md` |
 
 Not here: scenarios drawn from a document alone, with no code comparison. That is
 `context-to-plain-scenarios` in `design-nav`.
@@ -45,7 +47,7 @@ Not here: scenarios drawn from a document alone, with no code comparison. That i
 | A frontend needs an endpoint that does not exist yet | api-mock | `~/.agents/skills/api-mock/SKILL.md` |
 
 Not here: visual direction, typography, shadcn components, or a prototype to discuss screens. All
-four are `design-nav`. Test-first is a standing rule in `AGENTS.md`, not a skill.
+four are `design-nav`.
 
 ## A failure has no explanation
 
@@ -75,5 +77,6 @@ Not here: a test for existing code that has none. That is `ripwire-write-tests`,
 
 - An independent verdict on a finished branch with no gate to clear is delegation: `dev-flow-nav`.
   A verdict that ends in repairs is the gate above.
-- A comment one is about to write is covered by the same rule as one in a diff. `AGENTS.md` states
-  it under Dev Principle.
+- Before implementing, name the command and observation that show the change works.
+- Apply the comment definition in no-comments when writing a comment, and run no-comments as a gate through code-quality-gate on a finished diff.
+- Use E2E as the default check. Add an isolated unit test only for a case E2E misses, and write it before the code.
